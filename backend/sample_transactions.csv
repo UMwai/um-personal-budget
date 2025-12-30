@@ -1,0 +1,10 @@
+date,amount,description,category,type
+2024-01-01,3500.00,Monthly Salary,Salary,income
+2024-01-05,75.50,Grocery Store,Groceries,expense
+2024-01-10,1200.00,Rent Payment,Housing,expense
+2024-01-15,45.00,Gas Station,Transportation,expense
+2024-01-18,120.00,Electricity Bill,Utilities,expense
+2024-01-20,200.00,Freelance Work,Side Income,income
+2024-01-22,85.30,Restaurant Dinner,Dining Out,expense
+2024-01-25,50.00,Internet Bill,Utilities,expense
+2024-01-28,150.00,Gym Membership,Health,expense

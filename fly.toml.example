@@ -1,0 +1,42 @@
+# Fly.io configuration example
+# To use:
+# 1. Copy this file to fly.toml
+# 2. Run: fly launch (choose region and app name)
+# 3. Run: fly deploy
+
+app = "personal-budget"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile.fly"
+
+[env]
+  PORT = "8080"
+  DATABASE_URL = "sqlite:///./data/budget.db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[services]]
+  internal_port = 8080
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+[mounts]
+  source = "budget_data"
+  destination = "/app/data"
+
+# Note: For Fly.io, you'll need to:
+# 1. Create a volume: fly volumes create budget_data --size 1
+# 2. Deploy backend and frontend separately, or create a combined Dockerfile
