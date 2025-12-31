@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List
 from datetime import datetime, date
-from sqlalchemy import create_engine, Column, Integer, String, Float, Date, DateTime
+from sqlalchemy import create_engine, Column, Integer, String, Float, Date, DateTime, func
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import os
@@ -150,13 +150,25 @@ def get_summary():
     """Get financial summary"""
     db = SessionLocal()
     try:
-        income = db.query(Transaction).filter(Transaction.transaction_type == "income").all()
-        expenses = db.query(Transaction).filter(Transaction.transaction_type == "expense").all()
+        # Optimized: Use DB aggregation instead of loading all rows into memory
+        income_stats = db.query(
+            func.sum(Transaction.amount).label("total"),
+            func.count(Transaction.id).label("count")
+        ).filter(Transaction.transaction_type == "income").first()
 
-        total_income = sum(t.amount for t in income)
-        total_expenses = sum(t.amount for t in expenses)
+        expenses_stats = db.query(
+            func.sum(Transaction.amount).label("total"),
+            func.count(Transaction.id).label("count")
+        ).filter(Transaction.transaction_type == "expense").first()
+
+        total_income = income_stats.total if income_stats.total is not None else 0.0
+        income_count = income_stats.count if income_stats.count is not None else 0
+
+        total_expenses = expenses_stats.total if expenses_stats.total is not None else 0.0
+        expense_count = expenses_stats.count if expenses_stats.count is not None else 0
+
         balance = total_income - total_expenses
-        transaction_count = len(income) + len(expenses)
+        transaction_count = income_count + expense_count
 
         return {
             "total_income": total_income,
