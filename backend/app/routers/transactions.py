@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
 from datetime import date
 from app import schemas, models
@@ -15,7 +15,10 @@ def get_transactions(
     account_id: Optional[int] = None,
     db: Session = Depends(get_db)
 ):
-    query = db.query(models.Transaction)
+    query = db.query(models.Transaction).options(
+        joinedload(models.Transaction.category),
+        joinedload(models.Transaction.account)
+    )
 
     if start_date:
         query = query.filter(models.Transaction.date >= start_date)
