@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
-from sqlalchemy import func
+from sqlalchemy import func, case
 from typing import Optional
 from datetime import date
 from app import schemas, models
@@ -14,17 +14,21 @@ def get_dashboard(
     end_date: Optional[date] = None,
     db: Session = Depends(get_db)
 ):
-    query = db.query(models.Transaction)
+    # Efficiently calculate totals using SQL aggregation
+    stats_query = db.query(
+        func.sum(case((models.Transaction.type == models.TransactionType.INCOME, models.Transaction.amount), else_=0)),
+        func.sum(case((models.Transaction.type == models.TransactionType.EXPENSE, models.Transaction.amount), else_=0))
+    )
 
     if start_date:
-        query = query.filter(models.Transaction.date >= start_date)
+        stats_query = stats_query.filter(models.Transaction.date >= start_date)
     if end_date:
-        query = query.filter(models.Transaction.date <= end_date)
+        stats_query = stats_query.filter(models.Transaction.date <= end_date)
 
-    transactions = query.all()
+    income_expense_stats = stats_query.first()
 
-    total_income = sum(t.amount for t in transactions if t.type == models.TransactionType.INCOME)
-    total_expenses = sum(t.amount for t in transactions if t.type == models.TransactionType.EXPENSE)
+    total_income = income_expense_stats[0] or 0.0
+    total_expenses = income_expense_stats[1] or 0.0
 
     # Group by category
     category_stats = db.query(
