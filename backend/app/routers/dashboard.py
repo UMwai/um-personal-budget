@@ -14,17 +14,25 @@ def get_dashboard(
     end_date: Optional[date] = None,
     db: Session = Depends(get_db)
 ):
-    query = db.query(models.Transaction)
+    # ⚡ Bolt Optimization: Use SQL aggregation instead of fetching all records
+    # This avoids loading thousands of transaction objects into memory (O(n) -> O(1) memory)
+    query = db.query(
+        models.Transaction.type,
+        func.sum(models.Transaction.amount)
+    )
 
     if start_date:
         query = query.filter(models.Transaction.date >= start_date)
     if end_date:
         query = query.filter(models.Transaction.date <= end_date)
 
-    transactions = query.all()
+    totals = query.group_by(models.Transaction.type).all()
 
-    total_income = sum(t.amount for t in transactions if t.type == models.TransactionType.INCOME)
-    total_expenses = sum(t.amount for t in transactions if t.type == models.TransactionType.EXPENSE)
+    # Map results: {TransactionType.INCOME: 1000.0, ...}
+    totals_map = {t_type: (amount or 0.0) for t_type, amount in totals}
+
+    total_income = totals_map.get(models.TransactionType.INCOME, 0.0)
+    total_expenses = totals_map.get(models.TransactionType.EXPENSE, 0.0)
 
     # Group by category
     category_stats = db.query(
