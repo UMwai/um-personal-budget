@@ -1,7 +1,13 @@
+import { lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Layout } from './components';
-import { Dashboard, Transactions, Accounts, Budgets, Categories } from './pages';
+
+const Dashboard = lazy(() => import('./pages/Dashboard').then(module => ({ default: module.Dashboard })));
+const Transactions = lazy(() => import('./pages/Transactions').then(module => ({ default: module.Transactions })));
+const Accounts = lazy(() => import('./pages/Accounts').then(module => ({ default: module.Accounts })));
+const Budgets = lazy(() => import('./pages/Budgets').then(module => ({ default: module.Budgets })));
+const Categories = lazy(() => import('./pages/Categories').then(module => ({ default: module.Categories })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
