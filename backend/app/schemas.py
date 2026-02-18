@@ -96,3 +96,27 @@ class DashboardStats(BaseModel):
     net: float
     by_category: List[dict]
     by_account: List[dict]
+
+
+class CategoryBreakdown(BaseModel):
+    category: str
+    amount: float
+    percentage: float
+
+
+class DailyCashFlow(BaseModel):
+    date: str
+    income: float
+    expenses: float
+    net: float
+
+
+class MonthlyDetail(BaseModel):
+    year: int
+    month: int
+    total_income: float
+    total_expenses: float
+    net_cash_flow: float
+    expense_breakdown: List[CategoryBreakdown]
+    income_breakdown: List[CategoryBreakdown]
+    daily_cash_flow: List[DailyCashFlow]

@@ -68,6 +68,30 @@ export interface MonthlyData {
   savings: number;
 }
 
+export interface CategoryBreakdown {
+  category: string;
+  amount: number;
+  percentage: number;
+}
+
+export interface DailyCashFlow {
+  date: string;
+  income: number;
+  expenses: number;
+  net: number;
+}
+
+export interface MonthlyDetail {
+  year: number;
+  month: number;
+  totalIncome: number;
+  totalExpenses: number;
+  netCashFlow: number;
+  expenseBreakdown: CategoryBreakdown[];
+  incomeBreakdown: CategoryBreakdown[];
+  dailyCashFlow: DailyCashFlow[];
+}
+
 export interface CreateTransactionDto {
   accountId: number;
   categoryId: number;

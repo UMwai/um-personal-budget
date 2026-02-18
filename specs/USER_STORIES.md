@@ -32,138 +32,190 @@ User stories organized by persona and feature area. Each story follows the forma
 
 ---
 
-## Epic 1: Transaction Management
+## Epic 1: Account Management
 
-### Story 1.1: Add Income Transaction
+### Story 1.1: Create Financial Account
+**As a** budget-conscious individual,
+**I want to** create accounts for my bank accounts, credit cards, and investment accounts,
+**So that** I can track balances across all my finances.
+
+**Acceptance Criteria**:
+- [x] I can create an account with a name
+- [x] I can set the account type (checking, savings, credit, investment)
+- [x] I can set an initial balance
+- [x] The account appears in my accounts list
+
+**Priority**: High | **Phase**: 1 | **Status**: Complete
+
+---
+
+### Story 1.2: Manage Accounts
+**As a** budget-conscious individual,
+**I want to** edit and delete my accounts,
+**So that** I can keep my account list accurate.
+
+**Acceptance Criteria**:
+- [x] I can edit account name, type, and balance
+- [x] I can delete an account
+- [x] Account list updates immediately
+
+**Priority**: High | **Phase**: 1 | **Status**: Complete
+
+---
+
+## Epic 2: Transaction Management
+
+### Story 2.1: Add Income Transaction
 **As a** budget-conscious individual,
 **I want to** record my income sources,
 **So that** I can see my total earnings and calculate my disposable income.
 
 **Acceptance Criteria**:
-- [ ] I can enter an income amount
-- [ ] I can categorize income (Salary, Freelance, Investment, etc.)
-- [ ] I can add an optional description
-- [ ] The transaction appears in my transaction list
-- [ ] My total income updates immediately
+- [x] I can enter an income amount
+- [x] I can select an account for the income
+- [x] I can categorize income (via category dropdown)
+- [x] I can add a description
+- [x] I can set the transaction date
+- [x] The transaction appears in my transaction list
+- [x] My account balance updates immediately
 
 **Priority**: High | **Phase**: 1 | **Status**: Complete
 
 ---
 
-### Story 1.2: Add Expense Transaction
+### Story 2.2: Add Expense Transaction
 **As a** budget-conscious individual,
 **I want to** record my expenses,
 **So that** I can track where my money goes.
 
 **Acceptance Criteria**:
-- [ ] I can enter an expense amount
-- [ ] I can select or create a category
-- [ ] I can add an optional description
-- [ ] I can set the transaction date
-- [ ] The expense appears in my list
-- [ ] My total expenses and balance update
+- [x] I can enter an expense amount
+- [x] I can select an account
+- [x] I can select or create a category
+- [x] I can add a description
+- [x] I can set the transaction date
+- [x] The expense appears in my list
+- [x] My account balance decreases by the amount
 
 **Priority**: High | **Phase**: 1 | **Status**: Complete
 
 ---
 
-### Story 1.3: View Transaction History
+### Story 2.3: Edit Transaction
 **As a** budget-conscious individual,
-**I want to** see all my past transactions,
-**So that** I can review my financial activity.
+**I want to** edit existing transactions,
+**So that** I can fix mistakes without deleting and re-entering.
 
 **Acceptance Criteria**:
-- [ ] I can see a chronological list of transactions
-- [ ] Income and expenses are visually distinguished
-- [ ] I can see amount, category, description, and date
-- [ ] List is scrollable for many transactions
+- [x] I can edit any field of an existing transaction
+- [x] Account balance correctly adjusts (reverts old, applies new)
+- [x] If I change the account, both old and new account balances update
+- [x] Updated transaction appears in the list with new values
 
 **Priority**: High | **Phase**: 1 | **Status**: Complete
 
 ---
 
-### Story 1.4: Delete Transaction
+### Story 2.4: Delete Transaction
 **As a** budget-conscious individual,
 **I want to** delete incorrect transactions,
 **So that** my records remain accurate.
 
 **Acceptance Criteria**:
-- [ ] I can delete any transaction
-- [ ] Confirmation prompt before deletion
-- [ ] Summary updates after deletion
-- [ ] Transaction removed from list
+- [x] I can delete any transaction
+- [x] Account balance reverts the deleted amount
+- [x] Transaction removed from list
 
 **Priority**: High | **Phase**: 1 | **Status**: Complete
 
 ---
 
-### Story 1.5: Filter Transactions
+### Story 2.5: Filter Transactions
 **As a** budget-conscious individual,
 **I want to** filter my transaction list,
 **So that** I can find specific transactions easily.
 
 **Acceptance Criteria**:
-- [ ] I can filter by category
-- [ ] I can filter by type (income/expense)
-- [ ] I can filter by date range
+- [x] I can filter by date range
+- [x] I can filter by category
+- [x] I can filter by account
 - [ ] Filters can be combined
 - [ ] Clear filters option available
 
-**Priority**: Medium | **Phase**: 1 | **Status**: Complete
+**Priority**: Medium | **Phase**: 1 | **Status**: Mostly Complete
 
 ---
 
-## Epic 2: Financial Overview
-
-### Story 2.1: View Financial Summary
+### Story 2.6: Search Transactions
 **As a** budget-conscious individual,
-**I want to** see my financial summary at a glance,
-**So that** I know my current financial position.
+**I want to** search my transactions by description,
+**So that** I can quickly find specific entries.
 
 **Acceptance Criteria**:
-- [ ] I can see total income
-- [ ] I can see total expenses
-- [ ] I can see current balance
-- [ ] Numbers update in real-time
-- [ ] Visual indicators for positive/negative balance
-
-**Priority**: High | **Phase**: 1 | **Status**: Complete
-
----
-
-### Story 2.2: View Category Breakdown
-**As a** budget-conscious individual,
-**I want to** see spending by category,
-**So that** I understand my expense distribution.
-
-**Acceptance Criteria**:
-- [ ] I can see how much I've spent per category
-- [ ] Categories sorted by spending amount
-- [ ] Percentage of total shown
-- [ ] Visual representation (chart)
+- [ ] I can type in a search box
+- [ ] Results filter as I type (debounced)
+- [ ] Search matches against transaction description
+- [ ] Search combines with existing filters
 
 **Priority**: Medium | **Phase**: 2 | **Status**: Planned
 
 ---
 
-## Epic 3: Budget Management
+## Epic 3: Financial Overview
 
-### Story 3.1: Set Category Budget
+### Story 3.1: View Financial Summary
 **As a** budget-conscious individual,
-**I want to** set a spending limit for each category,
-**So that** I can control my expenses.
+**I want to** see my financial summary at a glance,
+**So that** I know my current financial position.
 
 **Acceptance Criteria**:
-- [ ] I can set a monthly budget for any category
-- [ ] Budget amount is positive and greater than zero
-- [ ] I can update existing budgets
-- [ ] I can remove budgets
+- [x] I can see total income for a period
+- [x] I can see total expenses for a period
+- [x] I can see net (income - expenses)
+- [x] I can see breakdown by category
+- [x] I can see account balances
+- [x] I can filter by date range
 
-**Priority**: High | **Phase**: 2 | **Status**: Planned
+**Priority**: High | **Phase**: 1 | **Status**: Complete
 
 ---
 
-### Story 3.2: View Budget Progress
+## Epic 4: Category Management
+
+### Story 4.1: Manage Categories
+**As a** budget-conscious individual,
+**I want to** organize my transactions into categories,
+**So that** I understand my spending patterns.
+
+**Acceptance Criteria**:
+- [x] I can create categories with a name and type (income/expense)
+- [x] I can set a parent category (hierarchical)
+- [x] I can edit categories
+- [x] I can delete categories
+- [x] Categories appear in transaction form dropdowns
+
+**Priority**: High | **Phase**: 1 | **Status**: Complete
+
+---
+
+## Epic 5: Budget Management
+
+### Story 5.1: Set Monthly Budget
+**As a** budget-conscious individual,
+**I want to** set a monthly spending budget for each category,
+**So that** I can control my expenses.
+
+**Acceptance Criteria**:
+- [x] I can set a budget amount for a category for a specific month
+- [x] I can update existing budgets
+- [x] I can delete budgets
+- [x] I can view budgets filtered by month
+
+**Priority**: High | **Phase**: 1 | **Status**: Complete
+
+---
+
+### Story 5.2: View Budget Progress
 **As a** budget-conscious individual,
 **I want to** see how much of my budget I've used,
 **So that** I can adjust my spending behavior.
@@ -172,19 +224,19 @@ User stories organized by persona and feature area. Each story follows the forma
 - [ ] I can see a progress bar for each budgeted category
 - [ ] Percentage used is displayed
 - [ ] Remaining amount is shown
-- [ ] Color indicates status (green/yellow/red)
+- [ ] Color indicates status (green <70%, yellow 70-90%, red >90%)
 
 **Priority**: High | **Phase**: 2 | **Status**: Planned
 
 ---
 
-### Story 3.3: Receive Budget Alert
+### Story 5.3: Receive Budget Alert
 **As a** budget-conscious individual,
 **I want to** be alerted when I'm close to exceeding my budget,
 **So that** I can take corrective action.
 
 **Acceptance Criteria**:
-- [ ] I receive an alert at 80% budget usage
+- [ ] I receive a warning at 80% budget usage
 - [ ] I receive a critical alert at 90%
 - [ ] I receive an exceeded alert at 100%
 - [ ] Alerts are dismissible
@@ -194,24 +246,162 @@ User stories organized by persona and feature area. Each story follows the forma
 
 ---
 
-### Story 3.4: Enable Budget Rollover
+## Epic 6: Import & Data Entry
+
+### Story 6.1: Import CSV Transactions
 **As a** budget-conscious individual,
-**I want to** roll unused budget to the next month,
-**So that** I'm rewarded for under-spending.
+**I want to** import transactions from a CSV file,
+**So that** I can bulk-add historical data.
 
 **Acceptance Criteria**:
-- [ ] I can enable rollover per category
-- [ ] Unused amount carries to next month
-- [ ] I can see accumulated rollover amount
-- [ ] Maximum rollover cap option
+- [x] I can upload a .csv file
+- [x] I select which account to import into
+- [x] Transactions are created from CSV rows
+- [x] Categories are auto-created if they don't exist
+- [x] I see how many were imported and any errors
+- [x] Account balance updates for each imported transaction
 
-**Priority**: Low | **Phase**: 2 | **Status**: Planned
+**Priority**: Medium | **Phase**: 1 | **Status**: Complete
 
 ---
 
-## Epic 4: Savings Goals
+### Story 6.2: Import OFX/QFX Statements
+**As a** budget-conscious individual,
+**I want to** import bank statement files (OFX/QFX format),
+**So that** I can import data directly from my bank's export.
 
-### Story 4.1: Create Savings Goal
+**Acceptance Criteria**:
+- [ ] I can upload .ofx or .qfx files
+- [ ] I select which account to import into
+- [ ] Transactions are parsed from the file
+- [ ] Duplicates are detected and skipped
+- [ ] I see import results summary
+
+**Priority**: Medium | **Phase**: 3 | **Status**: Planned
+
+---
+
+## Epic 7: Bank Sync
+
+### Story 7.1: Connect Bank Account
+**As a** budget-conscious individual,
+**I want to** connect my bank account for automatic transaction sync,
+**So that** I don't have to manually enter every transaction.
+
+**Acceptance Criteria**:
+- [ ] I can navigate to Settings > Bank Connections
+- [ ] I see instructions for getting a SimpleFIN Setup Token
+- [ ] I can paste my Setup Token
+- [ ] I select which app account to sync to
+- [ ] The connection is established and confirmed
+- [ ] My bank credentials never touch this app
+
+**Priority**: High | **Phase**: 3 | **Status**: Planned
+
+---
+
+### Story 7.2: Sync Transactions from Bank
+**As a** budget-conscious individual,
+**I want to** pull my latest transactions from my bank,
+**So that** my records are always up to date.
+
+**Acceptance Criteria**:
+- [ ] I can click "Sync Now" on a bank connection
+- [ ] New transactions are imported into my account
+- [ ] Duplicate transactions are not re-imported
+- [ ] I see how many were imported and skipped
+- [ ] Account balance updates with new transactions
+- [ ] Sync completes within 30 seconds
+
+**Priority**: High | **Phase**: 3 | **Status**: Planned
+
+---
+
+### Story 7.3: View Sync History
+**As a** budget-conscious individual,
+**I want to** see when my bank last synced and what was imported,
+**So that** I can verify my data is current.
+
+**Acceptance Criteria**:
+- [ ] I can see last sync date per connection
+- [ ] I can see sync history (date, imported count, skipped count, status)
+- [ ] Failed syncs show error details
+- [ ] I can identify transactions that came from sync
+
+**Priority**: Medium | **Phase**: 3 | **Status**: Planned
+
+---
+
+### Story 7.4: Disconnect Bank Account
+**As a** privacy-focused user,
+**I want to** disconnect my bank at any time,
+**So that** I maintain control over my data access.
+
+**Acceptance Criteria**:
+- [ ] I can disconnect a bank connection from settings
+- [ ] Confirmation prompt before disconnecting
+- [ ] Previously synced transactions remain (not deleted)
+- [ ] Access token is deleted from the database
+- [ ] I'm reminded I can also revoke from SimpleFIN's dashboard
+
+**Priority**: High | **Phase**: 3 | **Status**: Planned
+
+---
+
+## Epic 8: Recurring Transactions
+
+### Story 8.1: Create Recurring Transaction
+**As a** budget-conscious individual,
+**I want to** set up recurring transactions,
+**So that** my regular bills and income are tracked automatically.
+
+**Acceptance Criteria**:
+- [ ] I can set amount, description, type, category, and account
+- [ ] I can choose frequency (daily, weekly, monthly, yearly)
+- [ ] I can set day of month (for monthly) or day of week (for weekly)
+- [ ] I can set a start date
+- [ ] I can set an optional end date
+- [ ] Transaction auto-creates on schedule
+
+**Priority**: High | **Phase**: 2 | **Status**: Planned
+
+---
+
+### Story 8.2: Manage Recurring Transactions
+**As a** budget-conscious individual,
+**I want to** pause, skip, or delete recurring transactions,
+**So that** I can handle exceptions without losing the schedule.
+
+**Acceptance Criteria**:
+- [ ] I can pause a recurring transaction (stops creating)
+- [ ] I can resume a paused recurring transaction
+- [ ] I can skip the next occurrence only
+- [ ] I can edit the recurring transaction details
+- [ ] I can delete the recurring transaction entirely
+- [ ] Pausing/skipping doesn't affect already-created transactions
+
+**Priority**: Medium | **Phase**: 2 | **Status**: Planned
+
+---
+
+### Story 8.3: View Upcoming Transactions
+**As a** budget-conscious individual,
+**I want to** see upcoming recurring transactions,
+**So that** I can plan for future expenses.
+
+**Acceptance Criteria**:
+- [ ] I can see list of upcoming scheduled transactions
+- [ ] Shows next occurrence date, amount, and category
+- [ ] Paused items are visually distinct
+- [ ] I can see the full schedule for each recurring item
+
+**Priority**: Medium | **Phase**: 2 | **Status**: Planned
+
+---
+
+## Epic 9: Savings Goals
+
+### Story 9.1: Create Savings Goal
 **As a** financial goal setter,
 **I want to** create a savings goal,
 **So that** I can work toward a specific target.
@@ -220,139 +410,62 @@ User stories organized by persona and feature area. Each story follows the forma
 - [ ] I can name my goal
 - [ ] I can set a target amount
 - [ ] I can set an optional target date
-- [ ] I can categorize the goal type
-- [ ] Goal is created and visible
+- [ ] I can categorize the goal (emergency fund, vacation, etc.)
+- [ ] Goal is created and visible on goals page
 
-**Priority**: High | **Phase**: 3 | **Status**: Planned
+**Priority**: High | **Phase**: 2 | **Status**: Planned
 
 ---
 
-### Story 4.2: Track Goal Progress
+### Story 9.2: Track Goal Progress
 **As a** financial goal setter,
 **I want to** see my progress toward my goal,
 **So that** I stay motivated to save.
 
 **Acceptance Criteria**:
 - [ ] I can see current amount saved
-- [ ] I can see percentage progress
+- [ ] I can see percentage progress (visual bar/ring)
 - [ ] I can see remaining amount needed
 - [ ] I can see projected completion date
-- [ ] Visual progress indicator (bar/circle)
+- [ ] Color coding based on on-track/behind status
 
-**Priority**: High | **Phase**: 3 | **Status**: Planned
+**Priority**: High | **Phase**: 2 | **Status**: Planned
 
 ---
 
-### Story 4.3: Contribute to Goal
+### Story 9.3: Contribute to Goal
 **As a** financial goal setter,
 **I want to** add contributions to my goal,
 **So that** my progress is tracked.
 
 **Acceptance Criteria**:
-- [ ] I can add a contribution amount
-- [ ] Contribution is dated
+- [ ] I can add a contribution amount with date
 - [ ] Goal progress updates immediately
-- [ ] Contribution appears in history
+- [ ] Contribution appears in goal history
+- [ ] I can see all past contributions
 
-**Priority**: High | **Phase**: 3 | **Status**: Planned
-
----
-
-### Story 4.4: Celebrate Goal Achievement
-**As a** financial goal setter,
-**I want to** be celebrated when I reach my goal,
-**So that** I feel accomplished.
-
-**Acceptance Criteria**:
-- [ ] I receive notification on goal completion
-- [ ] Celebratory visual feedback
-- [ ] Goal marked as completed
-- [ ] Option to archive or restart goal
-
-**Priority**: Low | **Phase**: 3 | **Status**: Planned
+**Priority**: High | **Phase**: 2 | **Status**: Planned
 
 ---
 
-## Epic 5: Recurring Transactions
+## Epic 10: Analytics & Insights
 
-### Story 5.1: Create Recurring Income
-**As a** budget-conscious individual,
-**I want to** set up recurring income,
-**So that** my regular paychecks are auto-entered.
-
-**Acceptance Criteria**:
-- [ ] I can set amount and category
-- [ ] I can choose frequency (weekly, bi-weekly, monthly)
-- [ ] I can set start date
-- [ ] Transaction auto-creates on schedule
-
-**Priority**: High | **Phase**: 3 | **Status**: Planned
-
----
-
-### Story 5.2: Create Recurring Expense
-**As a** budget-conscious individual,
-**I want to** set up recurring expenses,
-**So that** my bills are tracked automatically.
-
-**Acceptance Criteria**:
-- [ ] I can set amount and category
-- [ ] I can choose frequency
-- [ ] I can set day of month/week
-- [ ] Transaction auto-creates on schedule
-
-**Priority**: High | **Phase**: 3 | **Status**: Planned
-
----
-
-### Story 5.3: View Upcoming Transactions
-**As a** budget-conscious individual,
-**I want to** see upcoming recurring transactions,
-**So that** I can plan for future expenses.
-
-**Acceptance Criteria**:
-- [ ] I can see list of upcoming transactions
-- [ ] Shows next occurrence date
-- [ ] Shows amount and category
-- [ ] Calendar view option
-
-**Priority**: Medium | **Phase**: 3 | **Status**: Planned
-
----
-
-### Story 5.4: Pause/Skip Recurring Transaction
-**As a** budget-conscious individual,
-**I want to** skip or pause a recurring transaction,
-**So that** I can handle exceptions without deleting.
-
-**Acceptance Criteria**:
-- [ ] I can skip next occurrence
-- [ ] I can pause indefinitely
-- [ ] I can resume paused transactions
-- [ ] History shows skipped items
-
-**Priority**: Medium | **Phase**: 3 | **Status**: Planned
-
----
-
-## Epic 6: Analytics & Insights
-
-### Story 6.1: View Spending Trends
+### Story 10.1: View Spending Trends
 **As a** budget-conscious individual,
 **I want to** see how my spending changes over time,
 **So that** I understand my financial habits.
 
 **Acceptance Criteria**:
 - [ ] I can see spending trend chart
-- [ ] I can filter by time period
+- [ ] I can filter by time period (3m, 6m, 1y, all)
 - [ ] I can filter by category
-- [ ] Trend direction indicated
+- [ ] Trend direction indicated (up/down arrows)
 
 **Priority**: Medium | **Phase**: 4 | **Status**: Planned
 
 ---
 
-### Story 6.2: Get Cash Flow Forecast
+### Story 10.2: Get Cash Flow Forecast
 **As a** budget-conscious individual,
 **I want to** see my projected future balance,
 **So that** I can plan ahead.
@@ -367,22 +480,7 @@ User stories organized by persona and feature area. Each story follows the forma
 
 ---
 
-### Story 6.3: Compare Months
-**As a** budget-conscious individual,
-**I want to** compare spending across months,
-**So that** I can track my progress.
-
-**Acceptance Criteria**:
-- [ ] I can select two months to compare
-- [ ] See side-by-side totals
-- [ ] Category-by-category comparison
-- [ ] Percentage change shown
-
-**Priority**: Low | **Phase**: 4 | **Status**: Planned
-
----
-
-### Story 6.4: Export Financial Report
+### Story 10.3: Export Financial Report
 **As a** budget-conscious individual,
 **I want to** export my financial data,
 **So that** I have records for taxes or other purposes.
@@ -397,78 +495,90 @@ User stories organized by persona and feature area. Each story follows the forma
 
 ---
 
-## Epic 7: Self-Hosting & Privacy
+## Epic 11: Self-Hosting & Privacy
 
-### Story 7.1: Deploy with Docker
+### Story 11.1: Deploy with Docker
 **As a** privacy-focused user,
 **I want to** deploy the app using Docker,
 **So that** I can run it on my own infrastructure.
 
 **Acceptance Criteria**:
-- [ ] Single command deployment (docker-compose up)
-- [ ] Works on Linux/Mac/Windows
-- [ ] Data persists across restarts
-- [ ] Clear documentation provided
+- [x] Single command deployment (docker-compose up)
+- [x] Works on Linux/Mac/Windows
+- [x] Data persists across restarts
+- [x] Health checks on both containers
 
 **Priority**: High | **Phase**: 1 | **Status**: Complete
 
 ---
 
-### Story 7.2: Backup My Data
-**As a** privacy-focused user,
-**I want to** backup my financial data,
-**So that** I don't lose my records.
-
-**Acceptance Criteria**:
-- [ ] Clear backup instructions
-- [ ] Data stored in accessible format (SQLite)
-- [ ] Restore process documented
-- [ ] Export option available
-
-**Priority**: High | **Phase**: 1 | **Status**: Complete
-
----
-
-### Story 7.3: Use Without Internet
+### Story 11.2: Use Without Internet
 **As a** privacy-focused user,
 **I want to** use the app offline,
 **So that** my data never leaves my network.
 
 **Acceptance Criteria**:
-- [ ] App works without internet connection
-- [ ] No external API calls required
-- [ ] All features work locally
-- [ ] No analytics/tracking
+- [x] App works without internet connection
+- [x] No external API calls required (except optional bank sync)
+- [x] All core features work locally
+- [x] No analytics or tracking
 
 **Priority**: High | **Phase**: 1 | **Status**: Complete
+
+---
+
+### Story 11.3: Control Bank Data Access
+**As a** privacy-focused user,
+**I want to** control exactly what bank data the app can access,
+**So that** I maintain privacy even with bank sync enabled.
+
+**Acceptance Criteria**:
+- [ ] Bank sync is fully optional (app works without it)
+- [ ] App never sees my bank credentials
+- [ ] I can revoke bank access at any time
+- [ ] I can see exactly what data was synced
+- [ ] Access tokens are encrypted at rest
+
+**Priority**: High | **Phase**: 3 | **Status**: Planned
 
 ---
 
 ## Story Map Summary
 
 ```
-                    Phase 1 (MVP)       Phase 2         Phase 3         Phase 4
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Transaction Mgmt    | 1.1-1.5     |   |             |  |             |  |             |
-                    | Complete    |   |             |  |             |  |             |
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Financial Overview  | 2.1 Complete|   | 2.2 Planned |  |             |  |             |
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Budget Management   |             |   | 3.1-3.4     |  |             |  |             |
-                    |             |   | Planned     |  |             |  |             |
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Savings Goals       |             |   |             |  | 4.1-4.4     |  |             |
-                    |             |   |             |  | Planned     |  |             |
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Recurring Trans.    |             |   |             |  | 5.1-5.4     |  |             |
-                    |             |   |             |  | Planned     |  |             |
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Analytics           |             |   |             |  |             |  | 6.1-6.4     |
-                    |             |   |             |  |             |  | Planned     |
-                    +-------------+   +-------------+  +-------------+  +-------------+
-Self-Hosting        | 7.1-7.3     |   |             |  |             |  |             |
-                    | Complete    |   |             |  |             |  |             |
-                    +-------------+   +-------------+  +-------------+  +-------------+
+                    Phase 1 (Done)      Phase 2 (Next)    Phase 3           Phase 4
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Account Mgmt        | 1.1-1.2     |   |             |   |             |   |             |
+                    | Complete    |   |             |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Transaction Mgmt    | 2.1-2.5     |   | 2.6 Search  |   |             |   |             |
+                    | Complete    |   | Planned     |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Financial Overview  | 3.1 Complete|   |             |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Category Mgmt       | 4.1 Complete|   |             |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Budget Management   | 5.1 Complete|   | 5.2-5.3     |   |             |   |             |
+                    |             |   | Planned     |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Import              | 6.1 Complete|   |             |   | 6.2 OFX     |   |             |
+                    |             |   |             |   | Planned     |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Bank Sync           |             |   |             |   | 7.1-7.4     |   |             |
+                    |             |   |             |   | Planned     |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Recurring Trans.    |             |   | 8.1-8.3     |   |             |   |             |
+                    |             |   | Planned     |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Savings Goals       |             |   | 9.1-9.3     |   |             |   |             |
+                    |             |   | Planned     |   |             |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Analytics           |             |   |             |   |             |   | 10.1-10.3   |
+                    |             |   |             |   |             |   | Planned     |
+                    +-------------+   +-------------+   +-------------+   +-------------+
+Self-Hosting        | 11.1-11.2   |   |             |   | 11.3        |   |             |
+                    | Complete    |   |             |   | Planned     |   |             |
+                    +-------------+   +-------------+   +-------------+   +-------------+
 ```
 
 ---
@@ -477,14 +587,14 @@ Self-Hosting        | 7.1-7.3     |   |             |  |             |  |       
 
 Stories are prioritized using MoSCoW method:
 
-| Priority | Meaning | Phase |
-|----------|---------|-------|
-| **Must Have** | Core functionality | 1 |
-| **Should Have** | Important but not critical | 2 |
-| **Could Have** | Nice to have | 3-4 |
-| **Won't Have** | Future consideration | 5+ |
+| Priority | Meaning | Phases |
+|----------|---------|--------|
+| **Must Have** | Core tracking & management | 1 (done) |
+| **Should Have** | Budget intelligence, automation, goals | 2 |
+| **Could Have** | Bank sync, advanced import | 3 |
+| **Want to Have** | Analytics, reporting, forecasting | 4 |
 
 ---
 
-**Last Updated**: 2024-12-30
-**Document Version**: 1.0
+**Last Updated**: 2026-02-09
+**Document Version**: 2.0
