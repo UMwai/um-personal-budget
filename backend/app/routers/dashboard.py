@@ -16,17 +16,28 @@ def get_dashboard(
     end_date: Optional[date] = None,
     db: Session = Depends(get_db)
 ):
-    query = db.query(models.Transaction)
+    # Optimize: Use SQL aggregation instead of fetching all records
+    # This reduces memory usage and improves performance for large datasets
+    stats_query = db.query(
+        func.sum(models.Transaction.amount).label("total_amount"),
+        models.Transaction.type
+    )
 
     if start_date:
-        query = query.filter(models.Transaction.date >= start_date)
+        stats_query = stats_query.filter(models.Transaction.date >= start_date)
     if end_date:
-        query = query.filter(models.Transaction.date <= end_date)
+        stats_query = stats_query.filter(models.Transaction.date <= end_date)
 
-    transactions = query.all()
+    stats = stats_query.group_by(models.Transaction.type).all()
 
-    total_income = sum(t.amount for t in transactions if t.type == models.TransactionType.INCOME)
-    total_expenses = sum(t.amount for t in transactions if t.type == models.TransactionType.EXPENSE)
+    total_income = 0.0
+    total_expenses = 0.0
+
+    for amount, t_type in stats:
+        if t_type == models.TransactionType.INCOME:
+            total_income = amount or 0.0
+        elif t_type == models.TransactionType.EXPENSE:
+            total_expenses = amount or 0.0
 
     # Group by category
     category_stats = db.query(
