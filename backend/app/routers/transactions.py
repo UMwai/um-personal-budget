@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
 from datetime import date
 from app import schemas, models
@@ -15,7 +15,10 @@ def get_transactions(
     account_id: Optional[int] = None,
     db: Session = Depends(get_db)
 ):
-    query = db.query(models.Transaction)
+    query = db.query(models.Transaction).options(
+        joinedload(models.Transaction.account),
+        joinedload(models.Transaction.category)
+    )
 
     if start_date:
         query = query.filter(models.Transaction.date >= start_date)
@@ -30,7 +33,10 @@ def get_transactions(
 
 @router.get("/{transaction_id}", response_model=schemas.Transaction)
 def get_transaction(transaction_id: int, db: Session = Depends(get_db)):
-    transaction = db.query(models.Transaction).filter(models.Transaction.id == transaction_id).first()
+    transaction = db.query(models.Transaction).options(
+        joinedload(models.Transaction.account),
+        joinedload(models.Transaction.category)
+    ).filter(models.Transaction.id == transaction_id).first()
     if not transaction:
         raise HTTPException(status_code=404, detail="Transaction not found")
     return transaction

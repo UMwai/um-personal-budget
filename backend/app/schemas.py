@@ -65,6 +65,8 @@ class TransactionUpdate(BaseModel):
 
 class Transaction(TransactionBase):
     id: int
+    account: Optional[Account] = None
+    category: Optional[Category] = None
 
     class Config:
         from_attributes = True

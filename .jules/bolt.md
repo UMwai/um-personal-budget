@@ -1,0 +1,3 @@
+## 2024-05-22 - [Backend] Transaction N+1 and Missing Data
+**Learning:** The `Transaction` schema in `schemas.py` omitted `account` and `category` fields, causing the frontend to receive incomplete data despite the models having relationships defined. Fixing the schema to include these fields requires using `joinedload` in the query to prevent a severe N+1 performance regression (fetching account/category for every transaction).
+**Action:** When adding relationship fields to Pydantic schemas, always audit the corresponding database queries and add `joinedload` (or `selectinload`) to ensure efficient data fetching.
