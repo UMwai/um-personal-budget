@@ -16,29 +16,44 @@ def get_dashboard(
     end_date: Optional[date] = None,
     db: Session = Depends(get_db)
 ):
-    query = db.query(models.Transaction)
+    # Calculate totals using database aggregation
+    # Optimization: Use SQL aggregation instead of fetching all records to Python
+    income_expense_stats = db.query(
+        models.Transaction.type,
+        func.sum(models.Transaction.amount)
+    )
 
     if start_date:
-        query = query.filter(models.Transaction.date >= start_date)
+        income_expense_stats = income_expense_stats.filter(models.Transaction.date >= start_date)
     if end_date:
-        query = query.filter(models.Transaction.date <= end_date)
+        income_expense_stats = income_expense_stats.filter(models.Transaction.date <= end_date)
 
-    transactions = query.all()
+    stats_results = income_expense_stats.group_by(models.Transaction.type).all()
 
-    total_income = sum(t.amount for t in transactions if t.type == models.TransactionType.INCOME)
-    total_expenses = sum(t.amount for t in transactions if t.type == models.TransactionType.EXPENSE)
+    total_income = 0.0
+    total_expenses = 0.0
+
+    for type_, amount in stats_results:
+        if type_ == models.TransactionType.INCOME:
+            total_income = amount or 0.0
+        elif type_ == models.TransactionType.EXPENSE:
+            total_expenses = amount or 0.0
 
     # Group by category
-    category_stats = db.query(
+    cat_query = db.query(
         models.Category.name,
         models.Transaction.type,
         func.sum(models.Transaction.amount).label('total')
     ).join(
         models.Transaction
-    ).filter(
-        models.Transaction.date >= start_date if start_date else True,
-        models.Transaction.date <= end_date if end_date else True
-    ).group_by(
+    )
+
+    if start_date:
+        cat_query = cat_query.filter(models.Transaction.date >= start_date)
+    if end_date:
+        cat_query = cat_query.filter(models.Transaction.date <= end_date)
+
+    category_stats = cat_query.group_by(
         models.Category.name,
         models.Transaction.type
     ).all()
